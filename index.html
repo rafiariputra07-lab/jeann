@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  color: rgba(255,255,255,0.8);
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* card */
+.card {
+  background: rgba(255,255,255,0.92);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 600px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1.5s ease;
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #ff4d6d;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+  line-height: 1.7;
+}
+
+/* button */
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* intro */
+.intro {
+  text-align: center;
+  color: white;
+}
+
+.intro h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgmusic" loop>
+  <!-- GANTI LINK MUSIK DI SINI -->
+  <source src="https://cdn.pixabay.com/download/audio/2022/02/23/audio_d0e2b8b9b3.mp3?filename=romantic-love-ambient-110397.mp3" type="audio/mpeg">
+</audio>
+
+<!-- hearts -->
+<script>
+for (let i = 0; i < 25; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (10 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <h2>For Someone Special ❤️</h2>
+  <button onclick="start()">Play Message</button>
+</div>
+
+<!-- MESSAGE -->
+<div class="card" id="card">
+  <h1>For You</h1>
+  <p>
+    I’m sorry for all my mistakes. I don’t want to let you go, because I love you more than I can explain. Thank you so much for loving me :)
+  </p>
+</div>
+
+<script>
+function start() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("card").style.display = "block";
+  document.getElementById("bgmusic").play();
+}
+</script>
+
+</body>
+</html>
